@@ -64,7 +64,7 @@ const Hero = () => {
         variants={containerVariant} 
         initial="hidden" 
         animate="visible" 
-        className="container" 
+        className="container hero-grid" 
         style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)', gap: '4rem', alignItems: 'center', position: 'relative', zIndex: 2 }}
       >
         
@@ -80,7 +80,7 @@ const Hero = () => {
           </motion.div>
           
           <motion.div variants={itemVariant} style={{ position: 'relative', marginBottom: '1.5rem', minHeight: '14rem' }}>
-            <h1 style={{ fontSize: '4.8rem', lineHeight: '1.2', color: 'var(--text-main)', letterSpacing: '-0.03em' }}>
+            <h1 className="hero-title" style={{ fontSize: '4.8rem', lineHeight: '1.2', color: 'var(--text-main)', letterSpacing: '-0.03em' }}>
               Data to Insights. <br /> 
               <span className="text-gradient" style={{ display: 'inline-block', whiteSpace: 'nowrap', minWidth: '600px' }}>
                 {typingText}
@@ -91,18 +91,18 @@ const Hero = () => {
               initial={{ opacity: 0, scale: 0, rotate: -40 }}
               animate={{ opacity: 1, scale: 1, rotate: -10 }}
               transition={{ delay: 1.5, type: 'spring', stiffness: 200 }}
-              className="handwriting" 
+              className="handwriting hero-handwriting" 
               style={{ position: 'absolute', bottom: '0px', right: '10%', fontSize: '1.6rem', color: 'var(--accent-primary)' }}
             >
               My specialty!
             </motion.span>
           </motion.div>
           
-          <motion.p variants={itemVariant} style={{ fontSize: '1.2rem', color: 'var(--text-muted)', marginBottom: '3rem', maxWidth: '520px', lineHeight: '1.8' }}>
+          <motion.p variants={itemVariant} className="hero-subtitle" style={{ fontSize: '1.2rem', color: 'var(--text-muted)', marginBottom: '3rem', maxWidth: '520px', lineHeight: '1.8' }}>
             I am an aspiring Data Analyst proficient in data cleaning, modeling, and creating interactive dashboards. I possess a strong analytical mindset enabling me to present complex numbers into clear, meaningful decision-making narratives.
           </motion.p>
           
-          <motion.div variants={itemVariant} style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+          <motion.div variants={itemVariant} className="hero-buttons" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
             <motion.a 
               whileHover={{ scale: 1.05, boxShadow: '0 10px 30px rgba(255, 90, 0, 0.3)' }} whileTap={{ scale: 0.95 }}
               href="mailto:paarthkumar199@gmail.com" className="btn-primary" style={{ padding: '0.8rem 2rem', fontSize: '1.1rem' }}
@@ -118,7 +118,7 @@ const Hero = () => {
           </motion.div>
           
           {/* Animated Stats block */}
-          <motion.div variants={itemVariant} style={{ display: 'flex', gap: '3rem', marginTop: '4rem', padding: '2rem 0', borderTop: '1px solid var(--border-light)' }}>
+          <motion.div variants={itemVariant} className="hero-stats" style={{ display: 'flex', gap: '3rem', marginTop: '4rem', padding: '2rem 0', borderTop: '1px solid var(--border-light)' }}>
             <motion.div whileHover={{ y: -5 }}>
               <div style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--text-main)', lineHeight: '1' }}>3+</div>
               <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.5rem', fontWeight: '600' }}>Major Dashboards</div>
@@ -140,7 +140,7 @@ const Hero = () => {
         <motion.div 
           initial={{ opacity: 0, scale: 0.8 }} 
           animate={{ opacity: 1, scale: 1 }} 
-          transition={{ duration: 1, delay: 0.5, type: 'spring' }}
+          className="hero-right"
           style={{ position: 'relative', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}
         >
           

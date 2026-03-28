@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Activity, Database, GitBranch } from 'lucide-react';
+import { ArrowUpRight, Activity, Database, GitBranch, Github } from 'lucide-react';
 
 const projects = [
   {
@@ -13,7 +13,8 @@ const projects = [
       { label: 'Actionable Goal', value: 'Safety Insights' },
       { label: 'Focus', value: 'High-risk Zones' }
     ],
-    icon: <Activity size={32} />
+    icon: <Activity size={32} />,
+    githubUrl: 'https://github.com/Paarthkumar26/Delhi-traffic-accident-and-risk-analysis'
   },
   {
     id: 2,
@@ -25,7 +26,8 @@ const projects = [
       { label: 'Live Metrics', value: '5+ Real-time' },
       { label: 'Data Source', value: 'Location-Based' }
     ],
-    icon: <Database size={32} />
+    icon: <Database size={32} />,
+    githubUrl: 'https://github.com/Paarthkumar26/Live-weather-dashboard'
   },
   {
     id: 3,
@@ -37,7 +39,8 @@ const projects = [
       { label: 'Coverage', value: 'Multi-Region' },
       { label: 'Core Aim', value: 'Trend Detection' }
     ],
-    icon: <GitBranch size={32} />
+    icon: <GitBranch size={32} />,
+    githubUrl: 'https://github.com/Paarthkumar26/Sales-Profit-Dashboard'
   }
 ];
 
@@ -56,7 +59,7 @@ const Projects = () => {
         </div>
         
         {/* Interactive Interactive Case Study Explorer Layout */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: '4rem', alignItems: 'start' }}>
+        <div className="projects-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.4fr)', gap: '4rem', alignItems: 'start' }}>
           
           {/* Left Column: Interactive Project List */}
           <motion.div 
@@ -66,6 +69,7 @@ const Projects = () => {
             variants={{
               visible: { transition: { staggerChildren: 0.15 } }
             }}
+            className="project-list"
             style={{ display: 'flex', flexDirection: 'column', gap: '1rem', position: 'sticky', top: '120px' }}
           >
             {projects.map((p) => {
@@ -109,7 +113,7 @@ const Projects = () => {
           </motion.div>
 
           {/* Right Column: Dynamic Project Display Window */}
-          <div style={{ position: 'relative', minHeight: '600px' }}>
+          <div className="project-display-window" style={{ position: 'relative', minHeight: '600px' }}>
             {/* Background Blob for aesthetics */}
             <div style={{ position: 'absolute', width: '300px', height: '300px', background: 'var(--accent-light)', opacity: 0.15, filter: 'blur(60px)', borderRadius: '50%', top: '20%', right: '-10%', zIndex: 0 }}></div>
 
@@ -120,7 +124,7 @@ const Projects = () => {
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 exit={{ opacity: 0, y: -40, filter: 'blur(10px)' }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="white-panel"
+                className="white-panel project-panel"
                 style={{ 
                   position: 'relative', 
                   zIndex: 2, 
@@ -134,7 +138,7 @@ const Projects = () => {
               >
                 
                 {/* Header Icon & Title */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
+                <div className="project-panel-header" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                   <div style={{ width: '80px', height: '80px', borderRadius: '24px', background: 'var(--bg-secondary)', border: '1px solid var(--border-light)', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'var(--accent-primary)' }}>
                     {activeProject.icon}
                   </div>
@@ -147,17 +151,31 @@ const Projects = () => {
                   {activeProject.desc}
                 </p>
 
-                {/* Tags Grid */}
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-                  {activeProject.tags.map(tag => (
-                    <span key={tag} className="badge" style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-light)', color: 'var(--text-main)' }}>
-                      {tag}
-                    </span>
-                  ))}
+                {/* Tags Grid and Action link */}
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+                    {activeProject.tags.map(tag => (
+                      <span key={tag} className="badge" style={{ background: 'var(--bg-secondary)', border: '1px solid var(--border-light)', color: 'var(--text-main)' }}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <motion.a
+                    whileHover={{ scale: 1.05, y: -2, boxShadow: '0 10px 20px -5px rgba(255, 90, 0, 0.4)' }}
+                    whileTap={{ scale: 0.95 }}
+                    href={activeProject.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary"
+                    style={{ padding: '0.6rem 1.25rem', fontSize: '0.95rem' }}
+                  >
+                    <Github size={18} style={{ marginRight: '8px' }} /> View on GitHub
+                  </motion.a>
                 </div>
 
                 {/* Massive Stats Display */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginTop: '1rem', paddingTop: '2.5rem', borderTop: '1px solid var(--border-light)' }}>
+                <div className="project-stats" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginTop: '1rem', paddingTop: '2.5rem', borderTop: '1px solid var(--border-light)' }}>
                   {activeProject.stats.map((stat, i) => (
                     <div key={i}>
                       <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: '600', marginBottom: '0.5rem' }}>

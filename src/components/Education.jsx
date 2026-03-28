@@ -60,7 +60,7 @@ const Education = () => {
         </div>
 
         {/* Mind-Blowing Expanding Flex Accordion */}
-        <div style={{ display: 'flex', gap: '1rem', height: '400px', width: '100%', maxWidth: '1000px', margin: '0 auto' }}>
+        <div className="edu-container" style={{ display: 'flex', gap: '1rem', height: '400px', width: '100%', maxWidth: '1000px', margin: '0 auto' }}>
           {eduData.map((edu) => {
             const isActive = activeItem === edu.id;
 
@@ -77,6 +77,7 @@ const Education = () => {
                   borderColor: isActive ? 'var(--border-light)' : 'transparent',
                 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 25 }}
+                className="edu-card"
                 style={{
                   position: 'relative',
                   overflow: 'hidden',
@@ -151,6 +152,7 @@ const Education = () => {
                           initial={{ opacity: 0 }}
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
+                          className="edu-card-inactive-text"
                           style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontSize: '0.9rem', fontWeight: '700', color: 'var(--text-muted)', letterSpacing: '0.1em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}
                         >
                           {edu.year}
