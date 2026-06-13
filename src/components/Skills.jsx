@@ -2,16 +2,16 @@ import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const skillsData = [
-  {
-    category: "Languages & Core",
-    desc: "Python programming and SQL database querying for heavy data lifting.",
-    color: "#E5ECEF",
-    accent: "#0275D8",
-    techs: [
-      { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", size: 75, top: '40%', left: '20%' },
-      { name: "SQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg", size: 65, top: '25%', left: '55%' },
-    ]
-  },
+  // {
+  //   category: "Languages & Core",
+  //   desc: "Python programming and SQL database querying for heavy data lifting.",
+  //   color: "#E5ECEF",
+  //   accent: "#0275D8",
+  //   techs: [
+  //     { name: "Python", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", size: 75, top: '40%', left: '20%' },
+  //     { name: "SQL", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg", size: 65, top: '25%', left: '55%' },
+  //   ]
+  // },
   {
     category: "Tools & Dashboards",
     desc: "Data visualization and interactive KPI dashboards using live APIs and modeling.",
@@ -19,8 +19,8 @@ const skillsData = [
     accent: "#F59E0B",
     techs: [
       { name: "MySQL Workbench", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg", size: 70, top: '20%', left: '40%' },
-      { name: "Excel", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg", size: 55, top: '55%', left: '20%' }, // Placeholder for generic data tool
-      { name: "PowerBI", src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-plain.svg", size: 60, top: '45%', left: '60%' } // Placeholder
+      { name: "Excel", src: "https://upload.wikimedia.org/wikipedia/commons/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg", size: 55, top: '55%', left: '20%' },
+      { name: "PowerBI", src: "https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg", size: 60, top: '45%', left: '60%' }
     ]
   },
   {

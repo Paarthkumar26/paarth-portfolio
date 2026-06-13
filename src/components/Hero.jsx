@@ -147,6 +147,121 @@ const Hero = () => {
           <motion.div animate={{ scale: [1, 1.1, 1], rotate: [0, 90, 360] }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }} style={{ position: 'absolute', width: '400px', height: '400px', background: 'var(--accent-light)', opacity: 0.15, filter: 'blur(50px)', borderRadius: '50%', top: '10%', right: '10%' }}></motion.div>
           <motion.div animate={{ rotate: 360 }} transition={{ duration: 50, repeat: Infinity, ease: "linear" }} style={{ position: 'absolute', width: '400px', height: '400px', border: '2px dashed var(--accent-primary)', borderRadius: '30px', opacity: 0.3 }}></motion.div>
           
+          {/* Animated Bar Chart Background Element */}
+          <motion.div
+            style={{
+              position: 'absolute',
+              top: '5%',
+              left: '-10%',
+              width: '180px',
+              height: '140px',
+              background: 'rgba(255, 255, 255, 0.7)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '20px',
+              border: '1px solid rgba(255, 255, 255, 0.8)',
+              padding: '1.5rem',
+              display: 'flex',
+              alignItems: 'flex-end',
+              gap: '8px',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.05)',
+              zIndex: 1,
+            }}
+            animate={{ y: [0, -20, 0], rotate: [-2, 2, -2] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          >
+            {[40, 70, 45, 90, 60].map((h, i) => (
+              <motion.div
+                key={i}
+                style={{ width: '100%', background: 'var(--accent-primary)', borderRadius: '4px', opacity: 0.85 }}
+                animate={{ height: [`${h}%`, `${Math.max(20, h - 30)}%`, `${h}%`] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
+              />
+            ))}
+          </motion.div>
+
+          {/* Animated Line Chart Background Element */}
+          <motion.div
+            style={{
+              position: 'absolute',
+              bottom: '5%',
+              right: '-15%',
+              width: '220px',
+              height: '120px',
+              background: 'rgba(255, 255, 255, 0.7)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '20px',
+              border: '1px solid rgba(255, 255, 255, 0.8)',
+              padding: '1rem',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.05)',
+              zIndex: 1,
+            }}
+            animate={{ y: [0, 20, 0], rotate: [2, -2, 2] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          >
+             <svg viewBox="0 0 100 50" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
+               <motion.path
+                 d="M 0 40 C 20 40, 30 10, 50 20 C 70 30, 80 5, 100 10"
+                 fill="none"
+                 stroke="var(--accent-primary)"
+                 strokeWidth="4"
+                 strokeLinecap="round"
+                 initial={{ pathLength: 0 }}
+                 animate={{ pathLength: 1 }}
+                 transition={{ duration: 3, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+               />
+               <motion.circle cx="100" cy="10" r="4" fill="var(--accent-primary)" 
+                 initial={{ scale: 0 }}
+                 animate={{ scale: [0, 1.5, 1] }}
+                 transition={{ duration: 3, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+               />
+             </svg>
+          </motion.div>
+
+          {/* Animated Donut Chart Element */}
+          <motion.div
+            style={{
+              position: 'absolute',
+              top: '55%',
+              left: '-25%',
+              width: '120px',
+              height: '120px',
+              background: 'rgba(255, 255, 255, 0.7)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '50%',
+              border: '1px solid rgba(255, 255, 255, 0.8)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.05)',
+              zIndex: 1,
+            }}
+            animate={{ y: [15, -15, 15], x: [-10, 10, -10] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+          >
+             <svg viewBox="0 0 36 36" style={{ width: '80%', height: '80%' }}>
+               <path
+                 className="circle-bg"
+                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                 fill="none"
+                 stroke="#E5E7EB"
+                 strokeWidth="3"
+               />
+               <motion.path
+                 className="circle"
+                 strokeDasharray="75, 100"
+                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                 fill="none"
+                 stroke="var(--accent-primary)"
+                 strokeWidth="3"
+                 strokeLinecap="round"
+                 initial={{ strokeDasharray: "0, 100" }}
+                 animate={{ strokeDasharray: ["0, 100", "75, 100", "75, 100"] }}
+                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+               />
+               <text x="18" y="21.5" fill="var(--text-main)" fontSize="10" fontWeight="800" textAnchor="middle">75%</text>
+             </svg>
+          </motion.div>
+          
           {/* Continuous Floating Container */}
           <motion.div animate={{ y: [-15, 15, -15] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} style={{ position: 'relative', zIndex: 2 }}>
             <motion.div whileHover={{ scale: 1.05, rotate: 2 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }} style={{ width: '350px', height: '420px', background: '#F0F0F0', borderRadius: '30px', boxShadow: '0 30px 60px -15px rgba(255, 90, 0, 0.3)', overflow: 'hidden', border: '8px solid #FFFFFF', position: 'relative', cursor: 'pointer' }}>
